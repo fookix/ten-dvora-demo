@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Тень двора · Подбор навеса для машины</title>
+<meta name="description" content="Интерактивный пример подбора навеса. Вымышленная мастерская, авторские визуализации.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#102f28;font:16px/1.4 Arial,sans-serif}main{max-width:1220px;margin:auto}header,.row,small,strong,.cta,dt,dd{display:flex;align-items:center;justify-content:space-between}header{padding:0 5%;height:55px;font-size:13px}strong{font-size:19px;letter-spacing:-.8px;gap:8px}strong svg{width:30px;color:#206244}svg{fill:none;stroke:currentColor;stroke-width:2}figure{position:relative;overflow:hidden;margin:0;aspect-ratio:1200/850;background:#c6d1d5}img{display:block;width:100%;height:100%;object-fit:cover}figcaption{position:absolute;bottom:12px;left:5%;padding:4px 9px;background:#12392f;color:#fff;font-size:13px;border-radius:3px}
+section{padding:20px 5%}h1,h2,p{margin:0}h1{font-size:clamp(29px,8.3vw,40px);line-height:1.08;letter-spacing:-.055em}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0 12px}button{cursor:pointer;background:none;border:1px solid #98a69b;color:inherit;font:bold 14px Arial;border-radius:8px;padding:0;min-height:44px}nav button{height:78px}nav svg{display:block;width:60px;height:39px;margin:0 auto 5px;stroke-width:1.7}button[aria-pressed=true],.cta{background:#12392f;color:white;border-color:#12392f}button[aria-pressed=true] svg,.cta svg{color:#ccf483}button:focus-visible{outline:3px solid #af4a09;outline-offset:2px}button:active{transform:scale(.98)}
+p{font-size:15px;line-height:1.35;color:#3d5049;min-height:2.7em}.row{margin:15px 0 10px;font-weight:bold;letter-spacing:-.3px}.options{display:grid;grid-template-columns:1fr 1fr 1.42fr;gap:6px}.options button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #174934;background:#e1f3c7;color:#12392f}.cta{width:100%;height:54px;padding:0 18px;margin-top:20px;font-size:17px}.cta svg{width:30px}small{font-size:13px;justify-content:center;margin-top:10px;color:#455a51}dialog{color:inherit;background:#f8f7ef;border:0;border-radius:14px;width:min(93%,420px);padding:22px}dialog::backdrop{background:#071e19aa}dialog img{height:155px;border-radius:7px;margin:16px 0}h2{font-size:25px;letter-spacing:-.8px}dl{margin:0 0 16px}dl div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #c3cabf}dd{margin:0;font-weight:bold;text-align:right}dialog p{min-height:0}
+@media(max-height:760px) and (max-width:799px){header{height:46px}figure{height:min(69vw,35svh);aspect-ratio:auto}section{padding-top:14px}nav{margin:10px 0}nav button{height:67px}nav svg{height:34px;margin-bottom:3px}.row{margin:8px 0}.cta{margin-top:12px;height:48px}small{margin-top:6px}}
+@media(min-width:520px) and (max-width:799px){main{max-width:490px}}
+@media(min-width:800px){body{display:grid;place-items:center;min-height:100svh}main{display:grid;grid-template-columns:55% 45%;width:94%}header{grid-column:1/3;padding:0;border-bottom:1px solid #aab7ac;margin-bottom:30px;height:72px}strong{font-size:24px}section{padding:0 0 0 7%;align-self:center}figure{align-self:center;width:100%;border-radius:12px}h1{font-size:clamp(30px,3.65vw,46px)}nav{margin-top:24px}nav button{height:88px}p{font-size:17px}.row{margin-top:22px}.cta{margin-top:26px}small{font-size:14px}}
+</style></head><body>
+<main><header><strong><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M1 11L16 4 31 11M4 26V13L16 8 28 13V26M8 26V17H24V26"/></svg>Тень двора</strong>Демо мастерской</header>
+<figure><img id="scene" src="././single.webp" alt="Навес для одного автомобиля"><figcaption></figcaption></figure>
+<section><h1>Навес для машины</h1>
+<nav aria-label="Вариант навеса"></nav>
+<p id="hint" aria-live="polite"></p>
+<div class="row" id="size">Размер площадки</div>
+<div class="options" role="group" aria-labelledby="size"><button></button><button></button><button>Пока не знаю</button></div>
+<button class="cta" id="preview">Посмотреть заявку <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M3 15H28M19 6L28 15 19 24"/></svg></button>
+<small>Тестовая заявка без телефона и отправки</small></section></main>
+<dialog aria-labelledby="title"><h2 id="title">Пример заявки на расчёт</h2><img alt="" id="chosen">
+<dl><div><dt>Навес</dt><dd id="type"></dd></div><div><dt>Площадка</dt><dd id="area"></dd></div></dl><p id="note"></p>
+<button class="cta" id="back">Изменить выбор <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M13 5L4 14 13 23M4 14H22Q28 14 28 22"/></svg></button></dialog>
+<script>
+const $=q=>document.querySelector(q),works=[
+['Одна машина','single','Односкатная крыша','Узкий двор у дома. Проверьте, останется ли проход, когда откроете дверь машины.','3,5 × 6 м','4 × 7 м','На одну машину'],
+['Две машины','double','Двускатная крыша','Проверьте ширину въезда и зазор для дверей между машинами.','6 × 6 м','7 × 6 м','На две машины'],
+['С хозблоком','storage','Навес и кладовая','В хозблоке можно хранить шины. Оставьте проход перед дверью.','4 × 8 м','5 × 8 м','С хозблоком']]
+let model=0,size=2
+const car=x=>'<g transform="translate('+x+' 6)"><rect width="15" height="28" rx="5"/><path d="M2 7Q7 5 13 7L12 11H3ZM2 22L3 18H12L13 22Z"/></g>'
+works.forEach(([label],j)=>{const btn=document.createElement('button');btn.innerHTML=('<svg viewBox="0 0 62 40" aria-hidden="true"><path d="M9 36V3H53V36"/>'+(j===0?car(23):car(13)+(j===1?car(34):'<path d="M32 3V36H53M33 14L44 3M33 25L53 5M33 36L53 16M44 36L53 27"/>'))+'</svg>')+label;btn.onclick=()=>select(j);$('nav').append(btn)})
+
+const sizes=[...document.querySelectorAll('.options button')]
+function setSize(j){size=j;sizes.forEach((b,k)=>b.setAttribute('aria-pressed',j===k))}
+sizes.forEach((b,k)=>b.onclick=()=>setSize(k))
+function select(j){
+const item=works[j],img=$('#scene')
+if(j!==model){setSize(2);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.6,transform:'scale(1.035)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'})}
+model=j;img.src='././'+item[1]+'.webp';img.alt='Визуализация. '+item[6]+'. '+item[2]
+$('figcaption').textContent=item[2];$('#hint').textContent=item[3]
+document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+sizes[0].textContent=item[4];sizes[1].textContent=item[5]
+}
+select(0);setSize(2)
+$('#preview').onclick=()=>{
+$('#chosen').src=$('#scene').src;$('#type').textContent=works[model][6]
+$('#area').textContent=size===2?'Нужен замер':sizes[size].textContent
+$('#note').textContent=(size===2?'Размеры можно уточнить при замере. ':'')+'Это пример. Заявка никуда не отправлена.'
+$('dialog').showModal()}
+$('#back').onclick=()=>$('dialog').close()
+</script></body></html>
