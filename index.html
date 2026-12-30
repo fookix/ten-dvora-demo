@@ -57,6 +57,7 @@ dialog{color:var(--ink);background:var(--paper);border:0;width:min(94vw,460px);p
 .stage .reveal.reverse{left:auto;right:0;-webkit-mask-image:linear-gradient(to left,#000 78.125%,rgba(0,0,0,.93) 83%,rgba(0,0,0,.5) 89%,rgba(0,0,0,.07) 95%,transparent);mask-image:linear-gradient(to left,#000 78.125%,rgba(0,0,0,.93) 83%,rgba(0,0,0,.5) 89%,rgba(0,0,0,.07) 95%,transparent)}
 .stage .reveal img{width:78.125%;height:100%;left:0;right:auto;will-change:transform}
 .stage .reveal.reverse img{left:auto;right:0}
+.draftTools{margin:2px 0 8px}.draftTools button{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;color:#214b3a;background:transparent;text-underline-offset:4px;text-decoration:underline;border:0;font:600 15px/1.3 system-ui;cursor:pointer}.draftTools textarea:not([hidden]){display:block;width:100%;font:16px/1.35 system-ui;color:#182e26;background:#fff;border:1px solid #587466;padding:10px}.draftTools span:not(:empty){display:block;color:#354f42;font-size:14px;line-height:1.35;margin-bottom:6px}.draftTools [hidden]{display:none!important}
 dialog::backdrop{background:transparent}
 #veil{position:fixed;inset:0;pointer-events:none;background:rgba(14,27,22,.58);opacity:0;z-index:5}
 dialog{position:fixed;inset:0;margin:auto;transform-origin:50% 64%;overscroll-behavior:contain}
@@ -269,6 +270,7 @@ button.cta{background-color:#184537;color:#fff}
 <img id="still" alt="">
 <dl><div class="pair"><dt>Навес</dt><dd id="type"></dd></div><div class="pair"><dt>Площадка</dt><dd id="area"></dd></div></dl>
 
+<div class="draftTools"><button id="copyDraft" type="button">Скопировать для мастерской</button><span id="copyNote" role="status"></span><textarea id="draftFallback" aria-label="Текст для мастерской" rows="4" readonly hidden></textarea></div>
 <button class="cta" id="back">Изменить выбор <svg viewBox="0 0 30 24" aria-hidden="true"><path d="M12 3L3 12L12 21M3 12H21Q28 12 28 21"/></svg></button></dialog>
 <script>
 const works=[
@@ -433,7 +435,7 @@ arrows(tabs,true);arrows(choices)
 window.addEventListener('resize',()=>{if(sweepFrame)settlePhoto();align()})
 align();select(0)
 for(let i=0;i<3;i++)get(i,true)
-get(0,false).then(()=>{get(1,false);get(2,false)})
+// Full-sized renders are requested on selection; embedded thumbnails remain instant.
 const veil=$('#veil'),launch=$('#preview')
 let sheet=null,shade=null,requestId=0
 function stopSheet(){
@@ -465,6 +467,7 @@ function moveSheet(open,pose){
 }
 function openRequest(){
  if(dialog.open)return
+ $('#copyNote').textContent='';$('#draftFallback').hidden=true;$('#draftFallback').value='';
  const i=model,seq=++requestId,old=sheet?readSheet():null
  stopSheet()
  $('#type').textContent=works[i].name
@@ -490,6 +493,11 @@ function closeRequest(){
  dialog.classList.add('leaving')
  moveSheet(false,old)
 }
+$('#copyDraft').onclick=async()=>{
+ const seq=requestId,text='Здравствуйте! Нужен навес '+works[model].name.toLowerCase()+'. '+(size===2?'Размеры пока не знаю, нужен замер.':'Площадка: '+choices[size].textContent+' (ширина × длина).')+' Что ещё измерить для расчёта?';
+ try{await navigator.clipboard.writeText(text);if(seq===requestId&&dialog.open)$('#copyNote').textContent='Текст скопирован. Ничего не отправлено.'}
+ catch{if(seq!==requestId||!dialog.open)return;const field=$('#draftFallback');field.value=text;field.hidden=false;field.focus();field.select();$('#copyNote').textContent='Текст выделен. Скопируйте его через меню или Ctrl+C.'}
+};
 launch.onclick=openRequest
 $('#close').onclick=$('#back').onclick=closeRequest
 dialog.addEventListener('cancel',e=>{e.preventDefault();closeRequest()})
