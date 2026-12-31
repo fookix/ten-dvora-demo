@@ -1,62 +1,45 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Подберите створки, размеры, отделку окна и посчитайте условную стоимость. Демо без отправки заявок."><meta name="theme-color" content="#f2eee6"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';script-src 'self';img-src 'self' data:;font-src 'self';form-action 'none';base-uri 'none'"><title>Просвет — окна по вашим размерам</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
-<body><a class="skip" href="#calc">К подбору окна</a>
-<header class="page masthead" id="top"><a href="#top" class="mark" aria-label="Просвет — начало"><svg viewBox="0 0 31 32" aria-hidden="true"><path d="M1 5l23-4v27L1 32V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 3v27M24 1l6 4v22l-6 1" fill="none" stroke="currentColor" stroke-width="2"/></svg>просвет<span>.</span></a><nav aria-label="Разделы"><a href="#calc">Подбор</a><a href="#variants">Варианты</a><a href="#faq">До замера</a></nav><span class="demo">Демо мастерской</span></header>
-<main>
-<section class="hero page">
- <div class="intro">
-  <div class="index"><i></i> Окна для дома и квартиры</div>
-  <h1>Окно<br> по вашим<br> размерам<span>.</span></h1>
-  <p>Сравните створки и цвет рамы, укажите размеры и узнайте примерную стоимость с монтажом.</p>
-  <a class="cta" href="#calc">Подобрать окно <span aria-hidden="true">↘</span></a>
-  <div class="startprice"><span>Одностворчатое, 800 × 1400 мм<br>без монтажа, пример</span><strong>11 900 ₽</strong></div>
- </div>
- <figure class="hero-object"><div class="photo"><img src="window.webp" alt="Трёхмерный эскиз графитовой двухстворчатой рамы в штукатурном проёме. Правая створка приоткрыта."><span class="photo-code">ПР / 02</span><div class="photo-detail">Вид со стороны комнаты<br><span>Трёхмерный эскиз</span></div></div><figcaption><span>Две створки · графитовая рама</span><span>Не фото монтажа</span></figcaption></figure>
-</section>
-<div class="band"><div class="page bandinner"><span>ОДИН ПРОЁМ. ТРИ КОНСТРУКЦИИ.</span><span class="bandline"></span><a href="#calc">Сравнить в масштабе <span aria-hidden="true">↓</span></a></div></div>
-<section class="page block" id="calc">
- <div class="sec-head"><div><div class="index"><i></i> 01 / Подбор</div><h2 tabindex="-1">Соберите своё окно</h2></div><p>Эскиз изменяется вместе с размерами. Стоимость пересчитывается сразу.</p></div>
- <div class="config">
-  <div class="bench">
-   <div class="bench-top"><div><span class="eyebrow">Вид со стороны комнаты</span><strong id="summary">Две створки · Белый</strong></div><button type="button" class="plain reset" id="reset">Сбросить<span aria-hidden="true">↺</span></button></div>
-   <div class="sketch-stage" id="mock" role="img" aria-label="Белое двухстворчатое окно 1400 на 1400 мм">
-    <div class="sheet-hint"><span>ЭСКИЗ</span><span>Пропорции — по размерам</span></div>
-    <div class="picture">
-     <svg id="drawing" viewBox="0 0 440 420" aria-hidden="true">
-      <defs><linearGradient id="glazing" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#edf0e7"/><stop offset=".65" stop-color="#bcc6bd"/><stop offset="1" stop-color="#e3e8d9"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".64"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><pattern id="ticks" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12V0H12" stroke="#a6aa9d" stroke-opacity=".18" fill="none"/></pattern></defs>
-      <rect x="12" y="8" width="416" height="404" fill="url(#ticks)" opacity=".65"/>
-      <g id="dimensions"></g><g id="windowmodel"></g>
-     </svg>
-    </div>
-    <div class="sheet-foot"><span id="sketchnote">Размеры в миллиметрах</span><span>Схема, не чертёж для производства</span></div>
-   </div>
-   <div class="bench-controls">
-    <button type="button" class="plain opening" aria-pressed="false" aria-controls="mock" id="casement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM12 3v18M12 3l-7 3v12l7 3M7 12h2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="motionLabel">Открыть створку</span></button>
-    <span class="eyebrow light-label">Свет на эскизе</span><div class="lightChoice" role="group" aria-label="Свет на эскизе"><button type="button" data-sky="day" aria-pressed="true">День</button><button type="button" data-sky="sunset" aria-pressed="false">Вечер</button></div>
-   </div>
-   <div class="measure-caption">Пример показывает соотношение сторон рамы и оконных створок. Сторону открытия уточняет мастер.</div>
-  </div>
-  <form id="spec" class="spec" novalidate>
-   <div class="mobile-preview"><svg id="mobileModel" viewBox="0 0 440 420" aria-hidden="true"></svg><div><span id="mobileSummary">Две створки · Белый</span><strong id="mobilePrice">22 000 ₽</strong></div><button type="button" class="plain" id="toSketch">Эскиз ↑</button></div>
-   <fieldset><legend><span>01</span> Количество створок</legend><div class="picks layouts" id="layouts" role="group" aria-label="Количество створок"></div></fieldset>
-   <fieldset><legend><span>02</span> Размер проёма</legend><div class="fields">
-    <label for="wide">Ширина<span class="num"><input type="number" aria-describedby="hint" id="wide" value="1400" inputmode="numeric" min="1000" max="1900" required><span>мм</span></span></label>
-    <label for="high">Высота<span class="num"><input type="number" aria-describedby="hint" id="high" value="1400" inputmode="numeric" min="600" max="2300" required><span>мм</span></span></label></div><div class="hint" id="hint" aria-live="polite">Ширина 1000–1900 мм, высота 600–2300 мм.</div></fieldset>
-   <fieldset><legend><span>03</span> Отделка рамы</legend><div class="picks finishes" role="group" aria-label="Отделка рамы" id="finishes"></div></fieldset>
-   <fieldset><legend><span>04</span> Количество и монтаж</legend><div class="options"><div class="qty-label">Количество</div><div class="counter" role="group" aria-label="Количество окон"><button type="button" id="minus" aria-label="На одно окно меньше">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="На одно окно больше">+</button></div><label class="tick"><input type="checkbox" id="mount" checked>С монтажом</label></div></fieldset>
-   <div class="quote"><div class="subtotal"><span>Примерная стоимость</span><output class="amount" id="total" aria-live="polite">22 000 ₽</output></div><p id="breakdown" class="breakdown">1 окно на 18 500 ₽ + монтаж 3 500 ₽</p><button type="submit" class="cta" id="show" aria-controls="request" aria-expanded="false">Подготовить текст мастеру<span aria-hidden="true">↗</span></button><p class="hint quotefoot">Цены условные. Монтаж — 3 500 ₽ за окно. Доставка, демонтаж и отделка откосов не входят.</p></div>
-  </form>
- </div>
- <section id="request" class="request" hidden tabindex="-1"><div><span class="index"><i></i> Результат</span><h3>Что отправить<br>мастеру</h3><p>Текст можно скопировать и обсудить со своей мастерской. Здесь ничего не отправляется.</p><button type="button" class="plain" id="edit">Изменить параметры ↖</button></div><div><textarea id="draft" aria-label="Текст для мастера" readonly rows="7"></textarea><div class="copyrow"><button type="button" class="cta" id="copy">Скопировать текст<span aria-hidden="true">↗</span></button><p role="status" id="notice"></p></div></div></section>
-</section>
-<section class="example-block" id="variants"><div class="page"><div class="sec-head"><div><div class="index"><i></i> 02 / Три варианта</div><h2 tabindex="-1">С чего начать, если<br>нет размеров</h2></div><p>Выберите типовой пример. Параметры загрузятся в подбор, их можно изменить.</p></div>
- <div class="samples" id="cards"></div>
-</div></section>
-<section class="page faq block" id="faq"><div><div class="index"><i></i> 03 / До замера</div><h2 tabindex="-1">Полезно<br>знать</h2><p>Окончательную комплектацию и смету определяет мастер после точного замера.</p></div><div class="questions">
-<details><summary>Пока нет размеров. С чего начать?</summary><p>Для сравнения выберите готовый вариант. Если есть рулетка, измерьте проём из комнаты по горизонтали и вертикали. Для изготовления нужен точный замер специалиста.</p></details>
-<details><summary>Куда должна открываться створка?</summary><p>Проверьте, удобно ли дотянуться до ручки и не заденет ли створка мебель или смеситель. Сторону открытия согласуйте при замере.</p></details>
-<details><summary>Что меняет цвет рамы?</summary><p>В этом примере графит добавляет к цене окна 12%, отделка под дуб — 18%. Монтаж для всех цветов стоит одинаково.</p></details>
-<details><summary>Можно ли оформить заказ на сайте?</summary><p>Нет. Это демонстрационная страница. Она составляет текст для мастера по вашим параметрам. Сайт ничего не передаёт, контактные данные вводить не нужно.</p></details></div></section>
-</main>
-<footer class="page foot"><a class="mark" href="#top">просвет<span>.</span></a><small>Демонстрационный проект · Без приёма заказов</small><a href="#top" class="plain">Наверх ↑</a></footer>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="Подбор окна: сравните створки и отделку в одном масштабе, узнайте примерную стоимость. Демо без отправки заявок."><meta name="theme-color" content="#e5ded0"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';script-src 'self';img-src 'self' data:;font-src 'self';form-action 'none';base-uri 'none'"><title>Просвет — подбор окна</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><a class="skip" href="#calc">К подбору окна</a><header class="masthead" id="top"><a href="#top" class="mark" aria-label="Просвет — начало"><svg viewBox="0 0 31 32" aria-hidden="true"><path d="M1 5l23-4v27L1 32V5zM11 3v27M24 1l6 4v22l-6 1" fill="none" stroke="currentColor" stroke-width="2"/></svg>просвет<span>.</span></a><span class="demo">Образцовый зал</span><nav aria-label="Разделы"><a href="#calc">Подбор окна</a><a href="#faq">До замера</a></nav><span class="demomark">Демо без заказа</span></header>
+<main id="calc">
+<div class="gallery">
+<div class="gallery-top"><div><h1>Окно на свету</h1><p>Меняйте створки, цвет и размер. Масштаб стены не изменится.</p></div><div class="quote-top"><span>Условная стоимость · <span id="summary">Две створки · Белый</span></span><output id="total" aria-live="polite">22 000 ₽</output><p id="breakdown">1 шт. на 18 500 ₽ + монтаж 3 500 ₽</p></div></div>
+<form id="spec" novalidate>
+<div class="showroom" id="mock" role="group" aria-label="Эскиз окна и параметры">
+<div class="window-plate">
+<figure class="scene" id="windowPicture" role="img" tabindex="-1" aria-label="Белое двухстворчатое окно 1400 на 1400 мм">
+<svg id="drawing" viewBox="0 0 3200 2700" aria-hidden="true"><defs>
+<linearGradient id="plaster" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#eedfbe"/><stop offset=".45" stop-color="#e2d6c3"/><stop offset="1" stop-color="#cfc2ad"/></linearGradient>
+<linearGradient id="revealfill" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#7d7165"/><stop offset=".4" stop-color="#c6b9aa"/><stop offset="1" stop-color="#f6ede0"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2=".16" y2="1"><stop offset="0" stop-color="#a7cdd3"/><stop offset=".55" stop-color="#d4e6dd"/><stop offset="1" stop-color="#f6dcaa"/></linearGradient>
+<linearGradient id="evensky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d879f"/><stop offset=".7" stop-color="#d9b7a1"/><stop offset="1" stop-color="#e4c1a0"/></linearGradient>
+<linearGradient id="glassglare" x1="0" x2="1" y1="0" y2=".8"><stop offset="0" stop-color="#fff" stop-opacity=".52"/><stop offset=".45" stop-color="#eefaff" stop-opacity=".05"/><stop offset="1" stop-color="#cbdfe1" stop-opacity=".23"/></linearGradient>
+<linearGradient id="sill" x1="0" x2=".12" y1="0" y2="1"><stop offset="0" stop-color="#fcf6e5"/><stop offset=".7" stop-color="#f1e1ca"/><stop offset="1" stop-color="#a89a81"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3a178"/><stop offset="1" stop-color="#987655"/></linearGradient>
+<filter id="shadow" x="-24%" y="-20%" width="145%" height="160%"><feDropShadow dx="10" dy="18" stdDeviation="12" flood-color="#382b17" flood-opacity=".31"/></filter>
+<pattern id="plastergrain" width="160" height="170" patternUnits="userSpaceOnUse"><path d="M12 13h2m101 9h2m-82 26h1m68 54h3m-96 21h2m130 20h1" stroke="#ac9c86" stroke-opacity=".24" stroke-width="2"/></pattern>
+<pattern id="planks" width="290" height="170" patternUnits="userSpaceOnUse"><path d="M0 0V170M-1 70h291m-10 6h-110m-69 55h131" fill="none" stroke="#4f3e2f" stroke-opacity=".35" stroke-width="2"/></pattern>
+</defs>
+<rect width="3200" height="2700" fill="url(#plaster)"/><rect width="3200" height="2700" fill="url(#plastergrain)"/>
+<path d="M0 0H3200V75H0Z" fill="#baab99" opacity=".55"/><path d="M0 2540H3200V2600H0Z" fill="#dfd3bf" stroke="#9c8973" stroke-width="5"/>
+<path d="M0 2600H3200V2700H0Z" fill="url(#floor)"/><path d="M0 2600H3200V2700H0Z" fill="url(#planks)"/>
+<g id="reference"></g><g id="windowmodel"></g><g id="pinnedmodel"></g><g id="dimensions"></g>
+</svg><span class="empty-message">Проверьте ширину и высоту, чтобы увидеть окно.</span></figure>
+<div class="view-caption"><span>Вид из комнаты</span><span id="sketchnote">Размеры в миллиметрах</span><span>Эскиз, не фото монтажа</span></div>
+<div class="comparebar"><button type="button" class="pin" id="pin" aria-pressed="false">Закрепить вариант</button><p id="pintext">Пунктир покажет сохранённую раму при изменении параметров.</p></div></div>
+<div class="sample-tool">
+<span class="sample-title">Створки в одном масштабе</span><div class="picks layouts" id="layouts" role="group" aria-label="Количество створок"></div><p id="layoutnote" role="status">При смене числа створок ширина сохранится, если подходит к выбранному типу.</p></div>
+<div class="finish-tool"><span class="sample-title">Цвет рамы</span><div class="picks finishes" role="group" aria-label="Отделка рамы" id="finishes"></div><a class="artlink caption-back" href="#windowPicture">Смотреть эскиз ↑</a></div>
+<div class="view-tool"><button type="button" class="plain opening" aria-pressed="false" aria-controls="windowPicture" id="casement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM12 3v18M12 3l-7 3v12l7 3M7 12h2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="motionLabel">Открыть створку</span></button><div class="lightChoice" role="group" aria-label="Свет на эскизе"><button type="button" data-sky="day" aria-pressed="true">День</button><button type="button" data-sky="sunset" aria-pressed="false">Вечер</button></div><button type="button" class="reset plain" id="reset">Сбросить ↺</button><a class="artlink caption-back" href="#windowPicture">Смотреть эскиз ↑</a></div>
+<div class="dimension-tool"><fieldset><legend>Размер проёма</legend><div class="fields"><label for="wide">Ширина <span class="num"><input type="number" aria-describedby="hint" id="wide" value="1400" inputmode="numeric" min="1000" max="1900" required><span>мм</span></span></label><label for="high">Высота <span class="num"><input type="number" aria-describedby="hint" id="high" value="1400" inputmode="numeric" min="600" max="2300" required><span>мм</span></span></label></div><div class="hint" id="hint" aria-live="polite">Ширина 1000–1900 мм, высота 600–2300 мм.</div><a class="artlink caption-back" href="#windowPicture">Смотреть эскиз ↑</a></fieldset><div class="scale"><svg viewBox="0 0 110 20" aria-hidden="true"><path d="M2 2v12h50V2h50V14H2M52 2V14" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="2" width="50" height="12" fill="currentColor"/></svg><span>0 &nbsp;&nbsp;&nbsp; 500 &nbsp;&nbsp; 1000 мм</span></div></div>
+</div>
+<div class="below-gallery"><fieldset class="quantity"><legend>Количество и монтаж</legend><div class="options"><div class="counter" role="group" aria-label="Количество окон"><button type="button" id="minus" aria-label="На одно окно меньше">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="На одно окно больше">+</button></div><label class="tick"><input type="checkbox" id="mount" checked>С монтажом</label></div></fieldset><div class="quote-bottom"><div><span>Расчёт для текущего варианта</span><output id="mobilePrice">22 000 ₽</output></div><button type="submit" class="cta" id="show" aria-controls="request" aria-expanded="false">Подготовить текст мастеру<span aria-hidden="true">↗</span></button><p class="quotefoot">Цены условные. Монтаж 3 500 ₽ за окно. Без доставки, демонтажа и отделки откосов.</p></div></div>
+</form></div>
+<section id="request" class="request page" hidden tabindex="-1"><div><span class="sub">Результат</span><h2>Что отправить мастеру</h2><p>Скопируйте текст и обсудите со своей мастерской. Здесь ничего не отправляется.</p><button type="button" class="plain" id="edit">Изменить параметры ↖</button></div><div><textarea id="draft" aria-label="Текст для мастера" readonly rows="7"></textarea><div class="copyrow"><button type="button" class="cta" id="copy">Скопировать текст<span aria-hidden="true">↗</span></button><p role="status" id="notice"></p></div></div></section>
+<section class="page faq" id="faq"><div><span class="sub">До замера</span><h2>Что стоит уточнить</h2><p>Окончательную комплектацию определяет мастер после точного замера. Эскиз нужен для сравнения внешнего вида, а не для производства.</p></div><div class="questions">
+<details><summary>Пока нет размеров. С чего начать?</summary><p>Начните с примерной ширины и высоты. В режиме подбора показаны условные размеры рамы; реальные размеры изделия зависят от проёма и монтажных зазоров.</p></details>
+<details><summary>Куда должна открываться створка?</summary><p>Проверьте, удобно ли дотянуться до ручки и не заденет ли створка мебель или смеситель. Здесь показано условное открывание крайней правой створки; количество открывающихся частей и сторону открытия согласуйте при замере.</p></details>
+<details><summary>Что меняет цвет рамы?</summary><p>В этом демонстрационном расчёте графит прибавляет к цене окна 12%, отделка под дуб — 18%. Монтаж одинаков для всех цветов.</p></details>
+<details><summary>Можно ли оформить заказ на сайте?</summary><p>Нет. Страница составляет текст по вашим параметрам для собственной мастерской. Ничего не передаётся, контакты вводить не нужно.</p></details></div></section>
+</main><footer class="page foot"><span>просвет.</span><small>Демонстрационный проект · Без приёма заказов</small><a href="#top" class="plain">Наверх ↑</a></footer><noscript><p class="page">Включите JavaScript, чтобы менять параметры.</p></noscript>
 </body></html>
